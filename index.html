@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL 2026 Pulse</title>
+  <meta name="description" content="A live-feeling IPL 2026 ball-by-ball dashboard powered by local scrape snapshots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <img class="brand-logo" src="./assets/logos/ipl.png" alt="IPL logo">
+          <span class="brand-kicker">IPL 2026 Data Studio</span>
+        </div>
+        <div class="topbar-meta">
+          <span id="generation-pill" class="pill subtle">Waiting for snapshot</span>
+          <a class="pill" href="./ipl_2026_ball_by_ball.csv">CSV</a>
+          <a class="pill" href="./data/season.json">JSON</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <section class="hero-copy panel panel-accent">
+          <p class="eyebrow">Ball-by-ball archive</p>
+          <h1>IPL 2026, designed like a matchday desk instead of a spreadsheet.</h1>
+          <p class="lede">
+            Explore the season through matches, player leaders, team output, and a searchable ball feed.
+            The dashboard reads the latest local scrape snapshot written by the daily cron job.
+          </p>
+          <div class="hero-actions">
+            <button id="jump-matches" class="button primary">Browse matches</button>
+            <button id="jump-feed" class="button secondary">Open ball feed</button>
+          </div>
+          <div id="team-logo-rail" class="team-logo-rail"></div>
+        </section>
+
+        <section class="hero-scoreboard panel">
+          <div class="panel-header">
+            <p class="eyebrow">Season signal</p>
+            <span id="season-status" class="pill subtle">Loading</span>
+          </div>
+          <div class="score-grid">
+            <article class="stat-card">
+              <span class="stat-label">Matches with data</span>
+              <strong id="summary-matches">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Recorded balls</span>
+              <strong id="summary-balls">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Total runs</span>
+              <strong id="summary-runs">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Wickets</span>
+              <strong id="summary-wickets">0</strong>
+            </article>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel spotlight">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Topline story</p>
+            <h2>Season snapshot</h2>
+          </div>
+        </div>
+        <div id="spotlight-copy" class="spotlight-copy">
+          Waiting for data.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Batting</p>
+            <h2>Run leaders</h2>
+          </div>
+        </div>
+        <div id="batting-leaders" class="leader-list empty-state">No batting data yet.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Bowling</p>
+            <h2>Wicket leaders</h2>
+          </div>
+        </div>
+        <div id="bowling-leaders" class="leader-list empty-state">No bowling data yet.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Dot balls</p>
+            <h2>Silence merchants</h2>
+          </div>
+        </div>
+        <div id="dot-ball-leaders" class="leader-list empty-state">No dot-ball data yet.</div>
+      </section>
+
+      <section class="panel analytics-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Phase breakdown</p>
+            <h2>Powerplay · Middle · Death</h2>
+          </div>
+        </div>
+        <div id="phase-stats" class="phase-grid empty-state">Waiting for ball-by-ball data.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Match impact</p>
+            <h2>Impact leaders</h2>
+          </div>
+        </div>
+        <div id="impact-leaders" class="leader-list empty-state">Unavailable without BnB data.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Bowling</p>
+            <h2>Economy rate leaders</h2>
+          </div>
+        </div>
+        <div id="economy-leaders" class="leader-list empty-state">Unavailable without BnB data.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Batting</p>
+            <h2>Strike rate leaders</h2>
+          </div>
+        </div>
+        <div id="strike-rate-leaders" class="leader-list empty-state">Unavailable without BnB data.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Teams</p>
+            <h2>Nature contribution board</h2>
+          </div>
+        </div>
+        <div id="team-grid" class="team-grid empty-state">No team data yet.</div>
+      </section>
+
+      <section id="matches-section" class="panel matches-panel">
+        <div class="panel-header stacked-mobile">
+          <div>
+            <p class="eyebrow">Matches</p>
+            <h2>Fixture ledger</h2>
+          </div>
+          <label class="search">
+            <span>Filter matches</span>
+            <input id="match-filter" type="search" placeholder="Search team, venue, or match">
+          </label>
+        </div>
+        <div id="match-grid" class="match-grid empty-state">No matches yet.</div>
+      </section>
+
+      <section id="feed-section" class="panel feed-panel">
+        <div class="panel-header stacked-mobile">
+          <div>
+            <p class="eyebrow">Ball feed</p>
+            <h2>Search every delivery</h2>
+          </div>
+          <label class="search">
+            <span>Filter balls</span>
+            <input id="ball-filter" type="search" placeholder="Search batsman, bowler, team, or text">
+          </label>
+        </div>
+        <div id="ball-feed" class="ball-feed empty-state">No ball-by-ball rows yet.</div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

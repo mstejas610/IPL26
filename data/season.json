@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-04-21T20:30:08.568603+00:00",
+  "source": {
+    "provider": "Multi-source (ESPN + Browser + CricAPI)",
+    "note": "0 true BnB deliveries, 0 scorecard-level entries"
+  },
+  "season_complete": false,
+  "summary": {
+    "matches_discovered": 0,
+    "matches_with_data": 0,
+    "balls": 0,
+    "runs": 0,
+    "wickets": 0,
+    "dot_balls": null,
+    "top_batters": [],
+    "top_bowlers": [],
+    "top_dot_ball_batters": [],
+    "teams": []
+  },
+  "analytics": {
+    "phase_stats": null,
+    "pressure_leaders": null,
+    "impact_scores": null,
+    "economy_leaders": null,
+    "strike_rate_leaders": null
+  },
+  "matches": [],
+  "balls": [],
+  "errors": []
+}

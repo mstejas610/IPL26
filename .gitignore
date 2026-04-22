@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.py[cod]
+
+logs/
+ipl_2026_scraper.log
+.pytest_cache/
+
+data/raw/
+data/matches/
+data/snapshots/
+
+scraper/**/__pycache__/
+tests/**/__pycache__/
